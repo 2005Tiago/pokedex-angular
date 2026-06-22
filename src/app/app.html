@@ -1,0 +1,50 @@
+<div class="min-h-screen bg-gray-900 text-white flex flex-col items-center p-6">
+
+  <h1 class="text-4xl font-bold text-yellow-400 mb-6">
+    Pokédex
+  </h1>
+
+  <div class="flex gap-2 mb-6">
+    <input
+      type="text"
+      [(ngModel)]="pokemonName"
+      placeholder="Nombre del Pokémon"
+      class="p-2 rounded text-black"
+    />
+
+    <button
+      (click)="buscarPokemon()"
+      class="bg-yellow-400 text-black px-4 py-2 rounded hover:bg-yellow-300"
+    >
+      Buscar
+    </button>
+  </div>
+
+  @if (pokemon) {
+    <div class="bg-gray-800 p-6 rounded-xl text-center shadow-lg w-80">
+
+      <h2 class="text-2xl font-bold capitalize mb-2">
+        {{ pokemon.name }}
+      </h2>
+
+      <img
+        class="mx-auto"
+        [src]="pokemon.sprites.front_default"
+        [alt]="pokemon.name"
+      >
+
+      <p><strong>Altura:</strong> {{ pokemon.height }}</p>
+      <p><strong>Peso:</strong> {{ pokemon.weight }}</p>
+
+      <p class="mt-2">
+        <strong>Tipos:</strong>
+        @for (tipo of pokemon.types; track tipo.type.name) {
+          <span class="bg-yellow-500 text-black px-2 py-1 rounded mr-1">
+            {{ tipo.type.name }}
+          </span>
+        }
+      </p>
+
+    </div>
+  }
+</div>
